@@ -2,8 +2,7 @@
 #include <stdlib.h>
 #define c_su 4186.0
 
-
-    void enBuyukEnKucuk(const double *sonuclar, int n, int *maxIndis, int *minIndis) {
+void enBuyukEnKucuk(const double *sonuclar, int n, int *maxIndis, int *minIndis) {
     *maxIndis = 0;
     *minIndis = 0;
 
@@ -16,35 +15,34 @@
         }
     }
 }
-    void isi_miktari_deneyi(const char *malzeme[], const double *ozgul_isi);
-    void sicaklik_degisimi_deneyi(const char *malzeme[], const double *ozgul_isi);
-    void kutle_olcum_deneyi(const char *malzeme[], const double *ozkutle);
-    void isi_sigasi_deneyi(const char *malzeme[], const double *ozkutle, const double *ozgul_isi);
-    void boyca_uzama_deneyi(const char *malzeme[], const double *boyca_uzama);
-    void hacimce_genlesme_deneyi(const char *malzeme[], const double *boyca_uzama);
-    void isi_iletimi_deneyi(const char *malzeme[], const double *isi_iletkenligi);
-    void isitici_suresi_deneyi(const char *malzeme[], const double *ozgul_isi);
-    void isil_denge_deneyi(const char *malzeme[], const double *ozgul_isi);
+
+void isi_miktari_deneyi(const char *malzeme[], const double *ozgul_isi);
+void sicaklik_degisimi_deneyi(const char *malzeme[], const double *ozgul_isi);
+void kutle_olcum_deneyi(const char *malzeme[], const double *ozkutle);
+void isi_sigasi_deneyi(const char *malzeme[], const double *ozkutle, const double *ozgul_isi);
+void boyca_uzama_deneyi(const char *malzeme[], const double *boyca_uzama);
+void hacimce_genlesme_deneyi(const char *malzeme[], const double *boyca_uzama);
+void isi_iletimi_deneyi(const char *malzeme[], const double *isi_iletkenligi);
+void isitici_suresi_deneyi(const char *malzeme[], const double *ozgul_isi);
+void isil_denge_deneyi(const char *malzeme[], const double *ozgul_isi);
 
 int main()
 {
-
-    const char *malzeme[8] ={"Aluminyum","Bakir","Demir","Gumus","Altin","Kursun","Titanyum","Cam"};
-    double ozgul_isi[8] = {900,385,450,235,129,128,523,840};
-    double ozkutle[8] = {2700,8960,7870,10490,19300,11340,4510,2500};
-    double boyca_uzama[8]= {0.000023,0.000017,0.000012,0.000019,0.000014,0.000029,0.0000086,0.000009};
-    double isi_iletkenligi[8]={237,401,80,429,318,35,22,1.0};
-
+    const char *malzeme[8] = {"Aluminyum", "Bakir", "Demir", "Gumus", "Altin", "Kursun", "Titanyum", "Cam"};
+    double ozgul_isi[8] = {900, 385, 450, 235, 129, 128, 523, 840};
+    double ozkutle[8] = {2700, 8960, 7870, 10490, 19300, 11340, 4510, 2500};
+    double boyca_uzama[8] = {0.000023, 0.000017, 0.000012, 0.000019, 0.000014, 0.000029, 0.0000086, 0.000009};
+    double isi_iletkenligi[8] = {237, 401, 80, 429, 318, 35, 22, 1.0};
 
     printf("/////////////// DENEY TUTANAGI ///////////////");
-    char adi[20],soyadi[25],sicil_no[12];
+    char adi[20], soyadi[25], sicil_no[12];
     int secim;
 
-    printf("\n%-10s : %s", "AD SOYAD", adi,soyadi);
-    scanf("%s%s",adi,soyadi);
+    printf("\n%-10s : ", "AD SOYAD");
+    scanf("%s%s", adi, soyadi);
 
-    printf("%-10s : %s", "SICIL NO", sicil_no);
-    scanf("%s",sicil_no);
+    printf("%-10s : ", "SICIL NO");
+    scanf("%s", sicil_no);
     int deney_sayaci = 0;
 
     do {
@@ -60,81 +58,76 @@ int main()
         printf("9. Isil Denge (Kalorimetre) Deneyi\n");
         printf("0. Cikis\n");
         printf("==============================================\n");
-        printf("Seciminiz (1-9): ");
+        printf("Seciminiz (0-9): ");
         scanf("%d", &secim);
 
         if (secim < 0 || secim > 9) {
-            printf("Hatali bir secim yaptiniz uygun bir deger giriniz (1-9)");
+            printf("Hatali bir secim yaptiniz! Lutfen 0 ile 9 arasinda bir deger giriniz.\n");
             continue;
         }
 
+        switch (secim) {
+            case 1:
+                printf("\n============== ISI MIKTARI DENEYI ==============\n");
+                isi_miktari_deneyi(malzeme, ozgul_isi);
+                deney_sayaci++;
+                break;
 
-        switch(secim){
+            case 2:
+                printf("\n========== SICAKLIK DEGISIMI DENEYI ==========\n");
+                sicaklik_degisimi_deneyi(malzeme, ozgul_isi);
+                deney_sayaci++;
+                break;
 
-        case 1:
-            printf("==============ISI MIKTARI DENEYI==============");
-            isi_miktari_deneyi(malzeme,ozgul_isi);
-            deney_sayaci ++;
-            break;
+            case 3:
+                printf("\n============== KUTLE OLCUM DENEYI ==============\n");
+                kutle_olcum_deneyi(malzeme, ozkutle);
+                deney_sayaci++;
+                break;
 
-        case 2:
-            printf("==========SICAKLIK DEGISIMI DENEYI===========");
-            sicaklik_degisimi_deneyi(malzeme,ozgul_isi);
-            deney_sayaci ++;
-            break;
+            case 4:
+                printf("\n=============== ISI SIGASI DENEYI ==============\n");
+                isi_sigasi_deneyi(malzeme, ozkutle, ozgul_isi);
+                deney_sayaci++;
+                break;
 
-        case 3:
-            printf("==============KUTLE OLCUM DENEYI==============");
-            kutle_olcum_deneyi(malzeme,ozkutle);
-            deney_sayaci ++;
-            break;
+            case 5:
+                printf("\n============== BOYCA UZAMA DENEYI ==============\n");
+                boyca_uzama_deneyi(malzeme, boyca_uzama);
+                deney_sayaci++;
+                break;
 
-        case 4:
-            printf("===========ISI SIGASI DENEYI============");
-            isi_sigasi_deneyi(malzeme,ozkutle,ozgul_isi);
-            deney_sayaci ++;
-            break;
+            case 6:
+                printf("\n=========== HACIMCE GENLESME DENEYI ===========\n");
+                hacimce_genlesme_deneyi(malzeme, boyca_uzama);
+                deney_sayaci++;
+                break;
 
-        case 5:
-            printf("==============BOYCA UZAMA DENEYI==============");
-            boyca_uzama_deneyi(malzeme,boyca_uzama);
-            deney_sayaci ++;
-            break;
+            case 7:
+                printf("\n============== ISI ILETIMI DENEYI ==============\n");
+                isi_iletimi_deneyi(malzeme, isi_iletkenligi);
+                deney_sayaci++;
+                break;
 
-        case 6:
-            printf("===========HACIMCE GENLESME DENEYI===========");
-            hacimce_genlesme_deneyi(malzeme,boyca_uzama);
-            deney_sayaci ++;
-            break;
+            case 8:
+                printf("\n============ ISITICI SURESI DENEYI ============\n");
+                isitici_suresi_deneyi(malzeme, ozgul_isi);
+                deney_sayaci++;
+                break;
 
-        case 7:
-            printf("==============ISI ILETIMI DENEYI==============");
-            isi_iletimi_deneyi(malzeme,isi_iletkenligi);
-            deney_sayaci ++;
-            break;
-
-        case 8:
-            printf("============ISITICI SURESI DENEYI============");
-            isitici_suresi_deneyi(malzeme,ozgul_isi);
-            deney_sayaci ++;
-            break;
-
-        case 9:
-            printf("========ISIL DENGE(KALORIMETRE) DENEYI========");
-            isil_denge_deneyi(malzeme,ozgul_isi);
-
-            deney_sayaci ++;
-            break;
+            case 9:
+                printf("\n======== ISIL DENGE (KALORIMETRE) DENEYI =======\n");
+                isil_denge_deneyi(malzeme, ozgul_isi);
+                deney_sayaci++;
+                break;
 
             case 0:
                 printf("\n////////// OTURUM OZETI //////////\n");
-                printf("Muhendis : %s (Sicil No: %s)\n", adi,soyadi, sicil_no);
+                printf("Muhendis : %s %s (Sicil No: %s)\n", adi, soyadi, sicil_no);
                 printf("Bu oturumda toplam %d deney yapildi. Program sonlandiriliyor...\n", deney_sayaci);
                 break;
         }
-    }
-      while (secim != 0);
-
+    } while (secim != 0);
 
     return 0;
 }
@@ -144,7 +137,7 @@ void isi_miktari_deneyi(const char *malzeme[], const double *ozgul_isi) {
     double m, deltaT;
     int maxIndis, minIndis;
 
-    printf("\nCismin kutlesini giriniz (m, kg): ");
+    printf("Cismin kutlesini giriniz (m, kg): ");
     scanf("%lf", &m);
     m = (m < 0) ? -m : m;
 
@@ -164,8 +157,12 @@ void isi_miktari_deneyi(const char *malzeme[], const double *ozgul_isi) {
         printf("%-10s : Q = %.2f J\n", *(malzeme + i), *(sonuclar + i));
     }
 
-    if (deltaT < 0) {
-        printf("\nYorum: Cisim isi verdi.\n");
+    if (deltaT > 0) {
+        printf("\nYorum: Cisim isi aldi (Sicaklik artti).\n");
+    } else if (deltaT < 0) {
+        printf("\nYorum: Cisim isi verdi (Sicaklik azaldi).\n");
+    } else {
+        printf("\nYorum: Sicaklik degisimi olmadigi icin isi alisverisi gerceklesmedi.\n");
     }
 
     enBuyukEnKucuk(sonuclar, 8, &maxIndis, &minIndis);
@@ -180,11 +177,11 @@ void sicaklik_degisimi_deneyi(const char *malzeme[], const double *ozgul_isi) {
     double Q, m;
     int maxIndis, minIndis;
 
-    printf("\nCisme verilen isiyi giriniz (Q, J): ");
+    printf("Cisme verilen/alinan isiyi giriniz (Q, J): ");
     scanf("%lf", &Q);
 
     do {
-        printf("\nCismin kutlesini giriniz (m, kg): ");
+        printf("Cismin kutlesini giriniz (m, kg): ");
         scanf("%lf", &m);
         m = (m < 0) ? -m : m;
         if (m == 0) {
@@ -205,6 +202,14 @@ void sicaklik_degisimi_deneyi(const char *malzeme[], const double *ozgul_isi) {
         printf("%-10s : deltaT = %.2f C\n", *(malzeme + i), *(sonuclar + i));
     }
 
+    if (Q > 0) {
+        printf("\nYorum: Cisim isi aldigi icin sicakligi artti.\n");
+    } else if (Q < 0) {
+        printf("\nYorum: Cisim isi verdigi icin sicakligi azaldi.\n");
+    } else {
+        printf("\nYorum: Isi transferi olmadigi icin sicaklik sabit kaldi.\n");
+    }
+
     enBuyukEnKucuk(sonuclar, 8, &maxIndis, &minIndis);
     printf("\nEn yuksek: %s (%.2f C)\n", *(malzeme + maxIndis), *(sonuclar + maxIndis));
     printf("En dusuk : %s (%.2f C)\n", *(malzeme + minIndis), *(sonuclar + minIndis));
@@ -217,7 +222,7 @@ void kutle_olcum_deneyi(const char *malzeme[], const double *ozkutle) {
     double V;
     int maxIndis, minIndis;
 
-    printf("\nNumunenin hacmini giriniz (V, m^3): ");
+    printf("Numunenin hacmini giriniz (V, m^3): ");
     scanf("%lf", &V);
     V = (V < 0) ? -V : V;
 
@@ -246,7 +251,7 @@ void isi_sigasi_deneyi(const char *malzeme[], const double *ozkutle, const doubl
     double V, m;
     int maxIndis, minIndis;
 
-    printf("\nNumunenin hacmini giriniz (V, m^3): ");
+    printf("Numunenin hacmini giriniz (V, m^3): ");
     scanf("%lf", &V);
     V = (V < 0) ? -V : V;
 
@@ -276,7 +281,7 @@ void boyca_uzama_deneyi(const char *malzeme[], const double *boyca_uzama) {
     double L0, deltaT, deltaL_metre, L_son;
     int maxIndis, minIndis;
 
-    printf("\nCubugun ilk boyunu giriniz (L0, m): ");
+    printf("Cubugun ilk boyunu giriniz (L0, m): ");
     scanf("%lf", &L0);
     L0 = (L0 < 0) ? -L0 : L0;
 
@@ -298,6 +303,14 @@ void boyca_uzama_deneyi(const char *malzeme[], const double *boyca_uzama) {
         printf("%-10s : deltaL = %.2f mm | Son Boy L = %.6f m\n", *(malzeme + i), *(sonuclar + i), L_son);
     }
 
+    if (deltaT > 0) {
+        printf("\nYorum: Sicaklik arttigi icin malzemeler boyca uzadi.\n");
+    } else if (deltaT < 0) {
+        printf("\nYorum: Sicaklik azaldigi icin malzemeler boyca kisaldi (buzulme).\n");
+    } else {
+        printf("\nYorum: Sicaklik degismedigi icin boy degisimi olmadi.\n");
+    }
+
     enBuyukEnKucuk(sonuclar, 8, &maxIndis, &minIndis);
     printf("\nEn yuksek: %s (%.2f mm)\n", *(malzeme + maxIndis), *(sonuclar + maxIndis));
     printf("En dusuk : %s (%.2f mm)\n", *(malzeme + minIndis), *(sonuclar + minIndis));
@@ -310,7 +323,7 @@ void hacimce_genlesme_deneyi(const char *malzeme[], const double *boyca_uzama) {
     double V0, deltaT, deltaV_m3;
     int maxIndis, minIndis;
 
-    printf("\nCismin ilk hacmini giriniz (V0, m^3): ");
+    printf("Cismin ilk hacmini giriniz (V0, m^3): ");
     scanf("%lf", &V0);
     V0 = (V0 < 0) ? -V0 : V0;
 
@@ -331,6 +344,14 @@ void hacimce_genlesme_deneyi(const char *malzeme[], const double *boyca_uzama) {
         printf("%-10s : deltaV = %.2f cm^3\n", *(malzeme + i), *(sonuclar + i));
     }
 
+    if (deltaT > 0) {
+        printf("\nYorum: Sicaklik arttigi icin cisimlerin hacmi genlesti.\n");
+    } else if (deltaT < 0) {
+        printf("\nYorum: Sicaklik azaldigi icin cisimlerin hacmi kuculdu (buzulme).\n");
+    } else {
+        printf("\nYorum: Sicaklik degismedigi icin hacim degisimi olmadi.\n");
+    }
+
     enBuyukEnKucuk(sonuclar, 8, &maxIndis, &minIndis);
     printf("\nEn yuksek: %s (%.2f cm^3)\n", *(malzeme + maxIndis), *(sonuclar + maxIndis));
     printf("En dusuk : %s (%.2f cm^3)\n", *(malzeme + minIndis), *(sonuclar + minIndis));
@@ -343,7 +364,7 @@ void isi_iletimi_deneyi(const char *malzeme[], const double *isi_iletkenligi) {
     double A, d, T1, T2;
     int maxIndis, minIndis;
 
-    printf("\nLevhanin alanini giriniz (A, m^2): ");
+    printf("Levhanin alanini giriniz (A, m^2): ");
     scanf("%lf", &A);
     A = (A < 0) ? -A : A;
 
@@ -374,6 +395,14 @@ void isi_iletimi_deneyi(const char *malzeme[], const double *isi_iletkenligi) {
         printf("%-10s : P = %.2f W\n", *(malzeme + i), *(sonuclar + i));
     }
 
+    if (T1 > T2) {
+        printf("\nYorum: Isi akisi T1 yuzeyinden T2 yuzeyine dogru gerceklesti.\n");
+    } else if (T1 < T2) {
+        printf("\nYorum: T2 > T1 oldugu icin isi akisi ters yonde (T2'den T1'e) gerceklesti.\n");
+    } else {
+        printf("\nYorum: Yuzey sicakliklari esit oldugu icin isi iletimi olmadi.\n");
+    }
+
     enBuyukEnKucuk(sonuclar, 8, &maxIndis, &minIndis);
     printf("\nEn yuksek: %s (%.2f W)\n", *(malzeme + maxIndis), *(sonuclar + maxIndis));
     printf("En dusuk : %s (%.2f W)\n", *(malzeme + minIndis), *(sonuclar + minIndis));
@@ -386,7 +415,7 @@ void isitici_suresi_deneyi(const char *malzeme[], const double *ozgul_isi) {
     double m, deltaT, P;
     int maxIndis, minIndis;
 
-    printf("\nCismin kutlesini giriniz (m, kg)\t\t: ");
+    printf("Cismin kutlesini giriniz (m, kg)\t\t: ");
     scanf("%lf", &m);
     m = (m < 0) ? -m : m;
 
@@ -436,11 +465,11 @@ void isil_denge_deneyi(const char *malzeme[], const double *ozgul_isi) {
     int maxIndis, minIndis;
 
     do {
-        printf("\nMalzeme parcasinin kutlesini giriniz (m1, kg): ");
+        printf("Malzeme parcasinin kutlesini giriniz (m1, kg): ");
         scanf("%lf", &m1);
         m1 = (m1 < 0) ? -m1 : m1;
 
-        printf("Suyun kutlesini giriniz(m2, kg)              : ");
+        printf("Suyun kutlesini giriniz (m2, kg)             : ");
         scanf("%lf", &m2);
         m2 = (m2 < 0) ? -m2 : m2;
 
@@ -482,3 +511,18 @@ void isil_denge_deneyi(const char *malzeme[], const double *ozgul_isi) {
 
     free(sonuclar);
 }
+
+       
+
+    
+    
+       
+
+  
+
+
+    
+
+    
+  
+
