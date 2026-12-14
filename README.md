@@ -1,4 +1,13 @@
 # Isıl Deneyler Laboratuvar Simülasyonu
+## Öğrencilerin Bilgileri
+
+- **Üniversite:** Bursa Teknik Üniversitesi
+- **Bölüm:** Bilgisayar Mühendisliği
+- **Ders:** Algoritmalar ve Programlama
+- **Proje:** Isıl Deneyler Laboratuvar Simülasyonu
+- **Hazırlayanlar:** Ayşenur Kuvel – İlayda Tekerlek
+- **Öğrenci Numaraları:** 25360859062 – 25360859068
+- **Dönem:** 2026-2027 Güz
 
 ## Proje Hakkında
 
@@ -68,12 +77,4 @@ Programda hatalı girişlerin hesaplamaları etkilememesi için bazı kontroller
 - `stdio.h`
 - `stdlib.h`
 
-## Öğrenci Bilgileri
 
-- **Üniversite:** Bursa Teknik Üniversitesi
-- **Bölüm:** Bilgisayar Mühendisliği
-- **Ders:** Algoritmalar ve Programlama
-- **Proje:** Isıl Deneyler Laboratuvar Simülasyonu
-- **Hazırlayanlar:** Ayşenur Kuvel – İlayda Tekerlek
-- **Öğrenci Numaraları:** 25360859062 – 25360859068
-- **Dönem:** 2026-2027 Güz
